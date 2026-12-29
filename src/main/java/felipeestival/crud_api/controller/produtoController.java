@@ -4,6 +4,7 @@ import felipeestival.crud_api.model.Produto;
 import felipeestival.crud_api.repository.ProdutoRepository;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -26,9 +27,9 @@ public class produtoController {
         produtoRepository.save(produto);
     }
 
-    @GetMapping("/get")
-    public Produto read(@RequestBody Produto produto){
-        return produto;
+    @GetMapping("/get/{id}")
+    public Produto read(@PathVariable("id") String id){
+        return produtoRepository.findById(id).orElse(null);
     }
 
 }
